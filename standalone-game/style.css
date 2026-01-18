@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Inter:wght@400;700;900&display=swap');
+
+:root {
+    --bg-color: #0c0c0e;
+    --primary: #ea580c;
+    --text: #ffffff;
+    --card-bg: #18181b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 900px;
+    height: 95vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    position: relative;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.subtitle {
+    color: var(--primary);
+    letter-spacing: 0.5em;
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    letter-spacing: 0.2em;
+}
+
+.highlight {
+    color: var(--primary);
+    filter: drop-shadow(0 0 10px rgba(234, 88, 12, 0.4));
+}
+
+.hud {
+    display: grid;
+    grid-template-cols: 150px 1fr 150px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    border: 1px border rgba(255, 255, 255, 0.1);
+    margin-bottom: 2rem;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat span:first-child {
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: #71717a;
+}
+
+#phase-display {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.message {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.mini-btn {
+    background: transparent;
+    border: 1px solid #3f3f46;
+    color: #a1a1aa;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+.battlefield {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 2rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 5rem;
+    margin-bottom: 2rem;
+}
+
+.fort-base {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: #27272a;
+    border-top: 5px solid #3f3f46;
+    opacity: 0.3;
+}
+
+.deployment-area {
+    display: flex;
+    gap: 3rem;
+    z-index: 10;
+}
+
+.active-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideUp 0.3s ease-out;
+}
+
+.active-unit .icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.active-unit .tag {
+    background: rgba(234, 88, 12, 0.2);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-size: 0.6rem;
+    font-weight: 900;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.2rem;
+}
+
+.unit-selector {
+    display: grid;
+    grid-template-cols: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.unit-btn {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.unit-btn:hover {
+    border-color: var(--primary);
+}
+
+.unit-btn.selected {
+    background: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(234, 88, 12, 0.3);
+}
+
+.unit-btn .icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.unit-btn .name {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--text);
+}
+
+.main-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--primary);
+    border: none;
+    border-radius: 3rem;
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(234, 88, 12, 0.2);
+    transition: transform 0.2s;
+}
+
+.main-btn:active {
+    transform: scale(0.98);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+}
+
+.big-icon {
+    font-size: 8rem;
+    margin-bottom: 2rem;
+}
+
+.overlay h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.overlay p {
+    color: #a1a1aa;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.shake {
+    animation: shakeEffect 0.5s;
+}
+
+@keyframes shakeEffect {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}

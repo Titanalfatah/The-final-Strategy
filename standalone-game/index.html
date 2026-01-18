@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benteng Terakhir: Strategi Sang Komandan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <p class="subtitle">MISI STRATEGI</p>
+            <h1>BENTENG <span class="highlight">TERAKHIR</span></h1>
+        </header>
+
+        <main>
+            <div class="hud">
+                <div class="stat">
+                    <span>GELOMBANG</span>
+                    <span id="phase-display">1 / 3</span>
+                </div>
+                <div id="message-display" class="message">Komandan, siapkan pertahanan Fase 1!</div>
+                <button id="reset-btn" class="mini-btn">ULANGI</button>
+            </div>
+
+            <div class="battlefield">
+                <div class="fort-base"></div>
+                <div id="deployment-area" class="deployment-area">
+                    <!-- Unit aktif akan muncul di sini -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="unit-selector">
+                    <button class="unit-btn" data-unit="warrior">
+                        <span class="icon">⚔️</span>
+                        <span class="name">PRAJURIT</span>
+                    </button>
+                    <button class="unit-btn" data-unit="archer">
+                        <span class="icon">🏹</span>
+                        <span class="name">PEMANAH</span>
+                    </button>
+                    <button class="unit-btn" data-unit="shield">
+                        <span class="icon">🛡️</span>
+                        <span class="name">PERISAI</span>
+                    </button>
+                </div>
+                <button id="deploy-btn" class="main-btn">KIRIM PASUKAN</button>
+            </div>
+        </main>
+
+        <div id="overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div id="overlay-icon" class="big-icon">🏆</div>
+                <h2 id="overlay-title">VICTORY</h2>
+                <p id="overlay-msg">Benteng bertahan karena strategi Anda.</p>
+                <button id="overlay-btn" class="main-btn">MAIN LAGI</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

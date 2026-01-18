@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@theme {
+  --color-game-black: #0a0a0a;
+  --color-game-dark: #1a1a1a;
+  --color-game-crimson: #8a0a1a;
+  --color-game-gold: #d4af37;
+  --color-game-text: #e0e0e0;
+
+  --font-cinematic: 'Cinzel', serif;
+  --font-body: 'Lato', sans-serif;
+
+  --animate-fadeIn: fadeIn 1.5s ease-out forwards;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-game-black text-game-text font-body overflow-x-hidden antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-cinematic uppercase tracking-wider;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-game-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-game-crimson);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-red-700;
+}

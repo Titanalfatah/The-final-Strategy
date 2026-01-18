@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teka-Teki Raja Terakhir</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Background Overlay -->
+        <div class="bg-overlay"></div>
+
+        <!-- Story Screen -->
+        <div id="story-screen" class="screen active">
+            <div class="content-wrapper">
+                <span class="sub-title">Bab Terakhir: Pengorbanan</span>
+                <h1 class="main-title">TEKA-TEKI <span class="accent">RAJA TERAKHIR</span></h1>
+                <div class="story-text">
+                    <p>Kerajaan kita telah hancur. Raja Iblis berdiri di depan gerbang.</p>
+                    <p>Rakyat yang tersisa menanti keputusanmu. Pilihlah apa yang harus dikorbankan agar kerajaan ini
+                        tetap bernapas.</p>
+                </div>
+                <button id="start-btn" class="btn primary">HADAPI PILIHAN</button>
+            </div>
+        </div>
+
+        <!-- Selection Screen -->
+        <div id="selection-screen" class="screen">
+            <h2 class="section-title">APA YANG AKAN KAMU <span class="accent">KORBANKAN</span>?</h2>
+            <div class="options-grid">
+                <button class="option-card" data-id="1">
+                    <span class="icon">👑</span>
+                    <span class="label">RAJA SENDIRI</span>
+                </button>
+                <button class="option-card" data-id="2">
+                    <span class="icon">🤴</span>
+                    <span class="label">PUTRA MAHKOTA</span>
+                </button>
+                <button class="option-card" data-id="3">
+                    <span class="icon">👨‍👩‍👧‍👦</span>
+                    <span class="label">RAKYAT</span>
+                </button>
+                <button class="option-card" data-id="4">
+                    <span class="icon">💎</span>
+                    <span class="label">SUMBER DAYA</span>
+                </button>
+                <button class="option-card" data-id="5">
+                    <span class="icon">🗺️</span>
+                    <span class="label">WILAYAH</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Popups -->
+        <div id="intimidation-popup" class="popup-overlay">
+            <div class="popup-content">
+                <div class="popup-icon">⚠️</div>
+                <h3 id="intimidation-text">Text Intimidasi di sini...</h3>
+                <div class="popup-actions">
+                    <button id="confirm-btn" class="btn primary">SAYA YAKIN</button>
+                    <button id="cancel-btn" class="btn secondary">PIKIR KEMBALI</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="feedback-popup" class="popup-overlay">
+            <div class="popup-content feedback-content">
+                <div id="feedback-icon" class="status-icon"></div>
+                <h2 id="feedback-title" class="feedback-title">JUDUL</h2>
+                <p id="feedback-text" class="feedback-desc"></p>
+                <div id="moral-box" class="moral-box">
+                    <p>"Seorang pemimpin terkadang harus menanggung risiko terbesar demi menyelamatkan rakyat dan
+                        kelangsungan kerajaan."</p>
+                </div>
+                <button id="action-btn" class="btn primary">LANJUTKAN</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

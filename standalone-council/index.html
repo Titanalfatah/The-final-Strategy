@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dewan Perang Terakhir</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Background -->
+        <div class="bg-overlay"></div>
+
+        <!-- Game Interface -->
+        <div class="game-content">
+            <header>
+                <span class="sub-title">Misi IV</span>
+                <h1 class="main-title">DEWAN <span class="accent">PERANG</span></h1>
+            </header>
+
+            <div class="hud">
+                <div class="phase-indicator">
+                    <span>Gelombang</span>
+                    <strong id="phase-display">1 / 3</strong>
+                </div>
+                <div id="message-box" class="message-box">Dewan Perang: Tentukan prioritas Fase 1</div>
+            </div>
+
+            <div class="cards-grid">
+                <button class="card" data-id="strategy">
+                    <span class="icon">🧠</span>
+                    <span class="label">STRATEGI</span>
+                    <span class="desc">Taktik & Arah</span>
+                </button>
+                <button class="card" data-id="troops">
+                    <span class="icon">⚔️</span>
+                    <span class="label">PASUKAN</span>
+                    <span class="desc">Garda Depan</span>
+                </button>
+                <button class="card" data-id="defense">
+                    <span class="icon">🛡️</span>
+                    <span class="label">PERTAHANAN</span>
+                    <span class="desc">Benteng Kota</span>
+                </button>
+                <button class="card" data-id="logistics">
+                    <span class="icon">📦</span>
+                    <span class="label">LOGISTIK</span>
+                    <span class="desc">Suplai & Senjata</span>
+                </button>
+            </div>
+
+            <button id="deploy-btn" class="deploy-btn" disabled>EKSEKUSI</button>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="victory-overlay hidden">
+            <div class="victory-content">
+                <div class="victory-icon">🌅</div>
+                <h2 class="victory-title">FAJAR TIBA</h2>
+                <p class="victory-desc">"Kerajaan bertahan bukan karena kekuatan terbesar, tetapi karena keputusan yang
+                    tepat di saat genting."</p>
+                <button onclick="location.reload()" class="btn-restart">MAIN LAGI</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
